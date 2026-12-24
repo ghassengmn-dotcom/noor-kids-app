@@ -1,0 +1,292 @@
+{
+  "lang": "de",
+  "voices": [
+    {
+      "id": "child",
+      "name": "Gisela",
+      "role": "Kinderstimme",
+      "azure": {
+        "voice": "de-DE-GiselaNeural",
+        "pitch": "0%",
+        "rate": "-8%"
+      },
+      "google": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Wavenet-F",
+        "pitch": 4,
+        "rate": 0.88
+      }
+    },
+    {
+      "id": "mother",
+      "name": "Katja",
+      "role": "Mutter / Lehrerin",
+      "azure": {
+        "voice": "de-DE-KatjaNeural",
+        "pitch": "+1%",
+        "rate": "-8%"
+      },
+      "google": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Wavenet-C",
+        "pitch": 0,
+        "rate": 0.85
+      }
+    },
+    {
+      "id": "father",
+      "name": "Conrad",
+      "role": "Vater / Erzähler",
+      "azure": {
+        "voice": "de-DE-ConradNeural",
+        "pitch": "0%",
+        "rate": "-8%"
+      },
+      "google": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Wavenet-B",
+        "pitch": -1,
+        "rate": 0.85
+      }
+    }
+  ],
+  "count": 59,
+  "clips": [
+    {
+      "id": "de-l-1",
+      "text": "A... Apfel"
+    },
+    {
+      "id": "de-l-2",
+      "text": "B... Bär"
+    },
+    {
+      "id": "de-l-3",
+      "text": "C... Clownfisch"
+    },
+    {
+      "id": "de-l-4",
+      "text": "D... Delfin"
+    },
+    {
+      "id": "de-l-5",
+      "text": "E... Elefant"
+    },
+    {
+      "id": "de-l-6",
+      "text": "F... Fisch"
+    },
+    {
+      "id": "de-l-7",
+      "text": "G... Giraffe"
+    },
+    {
+      "id": "de-l-8",
+      "text": "H... Haus"
+    },
+    {
+      "id": "de-l-9",
+      "text": "I... Igel"
+    },
+    {
+      "id": "de-l-10",
+      "text": "J... Jacke"
+    },
+    {
+      "id": "de-l-11",
+      "text": "K... Katze"
+    },
+    {
+      "id": "de-l-12",
+      "text": "L... Löwe"
+    },
+    {
+      "id": "de-l-13",
+      "text": "M... Mond"
+    },
+    {
+      "id": "de-l-14",
+      "text": "N... Nase"
+    },
+    {
+      "id": "de-l-15",
+      "text": "O... Ohr"
+    },
+    {
+      "id": "de-l-16",
+      "text": "P... Pinguin"
+    },
+    {
+      "id": "de-l-17",
+      "text": "Q... Qualle"
+    },
+    {
+      "id": "de-l-18",
+      "text": "R... Regenschirm"
+    },
+    {
+      "id": "de-l-19",
+      "text": "S... Sonne"
+    },
+    {
+      "id": "de-l-20",
+      "text": "T... Tiger"
+    },
+    {
+      "id": "de-l-21",
+      "text": "U... Uhr"
+    },
+    {
+      "id": "de-l-22",
+      "text": "V... Vogel"
+    },
+    {
+      "id": "de-l-23",
+      "text": "W... Wal"
+    },
+    {
+      "id": "de-l-24",
+      "text": "X... Xylophon"
+    },
+    {
+      "id": "de-l-25",
+      "text": "Y... Yacht"
+    },
+    {
+      "id": "de-l-26",
+      "text": "Z... Zebra"
+    },
+    {
+      "id": "de-l-27",
+      "text": "Ä... Äpfel"
+    },
+    {
+      "id": "de-l-28",
+      "text": "Ö... Öhrchen"
+    },
+    {
+      "id": "de-l-29",
+      "text": "Ü... Übung"
+    },
+    {
+      "id": "de-a-1",
+      "text": "Löwe"
+    },
+    {
+      "id": "de-a-2",
+      "text": "Katze... Miau"
+    },
+    {
+      "id": "de-a-3",
+      "text": "Elefant"
+    },
+    {
+      "id": "de-a-4",
+      "text": "Ente... Quak Quak"
+    },
+    {
+      "id": "de-a-5",
+      "text": "Fisch"
+    },
+    {
+      "id": "de-a-6",
+      "text": "Hase"
+    },
+    {
+      "id": "de-a-7",
+      "text": "Schaf... Mäh"
+    },
+    {
+      "id": "de-a-8",
+      "text": "Frosch"
+    },
+    {
+      "id": "de-a-9",
+      "text": "Kuh... Muh"
+    },
+    {
+      "id": "de-a-10",
+      "text": "Hund... Wau Wau"
+    },
+    {
+      "id": "de-o-1",
+      "text": "Apfel"
+    },
+    {
+      "id": "de-o-2",
+      "text": "Sonne"
+    },
+    {
+      "id": "de-o-3",
+      "text": "Haus"
+    },
+    {
+      "id": "de-o-4",
+      "text": "Mond"
+    },
+    {
+      "id": "de-o-5",
+      "text": "Auto"
+    },
+    {
+      "id": "de-o-6",
+      "text": "Buch"
+    },
+    {
+      "id": "de-o-7",
+      "text": "Ball"
+    },
+    {
+      "id": "de-o-8",
+      "text": "Baum"
+    },
+    {
+      "id": "de-o-9",
+      "text": "Blume"
+    },
+    {
+      "id": "de-o-10",
+      "text": "Wolke"
+    },
+    {
+      "id": "de-w-1",
+      "text": "Haus"
+    },
+    {
+      "id": "de-w-2",
+      "text": "Mond"
+    },
+    {
+      "id": "de-w-3",
+      "text": "Baum"
+    },
+    {
+      "id": "de-w-4",
+      "text": "Ball"
+    },
+    {
+      "id": "de-w-5",
+      "text": "Auto"
+    },
+    {
+      "id": "de-w-6",
+      "text": "Hund"
+    },
+    {
+      "id": "de-w-7",
+      "text": "Kuh"
+    },
+    {
+      "id": "grade-great",
+      "text": "Wunderbar!"
+    },
+    {
+      "id": "grade-good",
+      "text": "Gut gemacht!"
+    },
+    {
+      "id": "grade-retry",
+      "text": "Versuch es noch einmal"
+    }
+  ]
+}

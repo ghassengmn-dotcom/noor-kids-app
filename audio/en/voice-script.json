@@ -1,0 +1,224 @@
+{
+  "lang": "en",
+  "voices": [
+    {
+      "id": "child",
+      "name": "Ana",
+      "role": "Child Voice",
+      "azure": {
+        "voice": "en-US-AnaNeural",
+        "pitch": "0%",
+        "rate": "-8%"
+      },
+      "google": {
+        "languageCode": "en-US",
+        "name": "en-US-Wavenet-F",
+        "pitch": 4,
+        "rate": 0.88
+      }
+    },
+    {
+      "id": "mother",
+      "name": "Jenny",
+      "role": "Warm Teacher",
+      "azure": {
+        "voice": "en-US-JennyNeural",
+        "pitch": "+1%",
+        "rate": "-8%"
+      },
+      "google": {
+        "languageCode": "en-US",
+        "name": "en-US-Wavenet-C",
+        "pitch": 0,
+        "rate": 0.85
+      }
+    },
+    {
+      "id": "father",
+      "name": "Guy",
+      "role": "Calm Storyteller",
+      "azure": {
+        "voice": "en-US-GuyNeural",
+        "pitch": "0%",
+        "rate": "-8%"
+      },
+      "google": {
+        "languageCode": "en-US",
+        "name": "en-US-Wavenet-D",
+        "pitch": -1,
+        "rate": 0.85
+      }
+    }
+  ],
+  "count": 42,
+  "clips": [
+    {
+      "id": "en-l-1",
+      "text": "A... Apple"
+    },
+    {
+      "id": "en-l-2",
+      "text": "B... Bear"
+    },
+    {
+      "id": "en-l-3",
+      "text": "C... Cat"
+    },
+    {
+      "id": "en-l-4",
+      "text": "D... Duck"
+    },
+    {
+      "id": "en-l-5",
+      "text": "E... Elephant"
+    },
+    {
+      "id": "en-l-6",
+      "text": "F... Fish"
+    },
+    {
+      "id": "en-l-7",
+      "text": "G... Giraffe"
+    },
+    {
+      "id": "en-l-8",
+      "text": "H... House"
+    },
+    {
+      "id": "en-l-9",
+      "text": "L... Lion"
+    },
+    {
+      "id": "en-l-10",
+      "text": "M... Moon"
+    },
+    {
+      "id": "en-l-11",
+      "text": "R... Rabbit"
+    },
+    {
+      "id": "en-l-12",
+      "text": "S... Sun"
+    },
+    {
+      "id": "en-a-1",
+      "text": "Lion"
+    },
+    {
+      "id": "en-a-2",
+      "text": "Cat... Meow"
+    },
+    {
+      "id": "en-a-3",
+      "text": "Elephant"
+    },
+    {
+      "id": "en-a-4",
+      "text": "Duck... Quack quack"
+    },
+    {
+      "id": "en-a-5",
+      "text": "Fish"
+    },
+    {
+      "id": "en-a-6",
+      "text": "Rabbit"
+    },
+    {
+      "id": "en-a-7",
+      "text": "Sheep... Baa"
+    },
+    {
+      "id": "en-a-8",
+      "text": "Frog... Ribbit"
+    },
+    {
+      "id": "en-a-9",
+      "text": "Cow... Moo"
+    },
+    {
+      "id": "en-a-10",
+      "text": "Dog... Woof woof"
+    },
+    {
+      "id": "en-o-1",
+      "text": "Apple"
+    },
+    {
+      "id": "en-o-2",
+      "text": "Sun"
+    },
+    {
+      "id": "en-o-3",
+      "text": "House"
+    },
+    {
+      "id": "en-o-4",
+      "text": "Moon"
+    },
+    {
+      "id": "en-o-5",
+      "text": "Car"
+    },
+    {
+      "id": "en-o-6",
+      "text": "Book"
+    },
+    {
+      "id": "en-o-7",
+      "text": "Ball"
+    },
+    {
+      "id": "en-o-8",
+      "text": "Tree"
+    },
+    {
+      "id": "en-o-9",
+      "text": "Flower"
+    },
+    {
+      "id": "en-o-10",
+      "text": "Cloud"
+    },
+    {
+      "id": "en-w-1",
+      "text": "Cat"
+    },
+    {
+      "id": "en-w-2",
+      "text": "Sun"
+    },
+    {
+      "id": "en-w-3",
+      "text": "Dog"
+    },
+    {
+      "id": "en-w-4",
+      "text": "Car"
+    },
+    {
+      "id": "en-w-5",
+      "text": "Cow"
+    },
+    {
+      "id": "en-w-6",
+      "text": "Fox"
+    },
+    {
+      "id": "en-w-7",
+      "text": "Star"
+    },
+    {
+      "id": "grade-great",
+      "text": "Wonderful!"
+    },
+    {
+      "id": "grade-good",
+      "text": "Well done!"
+    },
+    {
+      "id": "grade-retry",
+      "text": "Try again"
+    }
+  ]
+}

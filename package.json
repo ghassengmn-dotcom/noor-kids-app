@@ -1,0 +1,11 @@
+{
+  "name": "noor-kids-app",
+  "version": "1.0.0",
+  "description": "نور الصغار — تطبيق تعليمي هادئ ومريح لعين الطفل (حروف، حيوانات، أغراض، تلوين بالمسح، تتبع كتابة، وتكوين كلمات)",
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes serve -s . -l 4173",
+    "build": "node scripts/build-standalone.mjs",
+    "test": "node --test tests/app.test.mjs"
+  }
+}

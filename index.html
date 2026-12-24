@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF6EE" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="نور الصغار" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="نور الصغار — تطبيق تعليمي هادئ ومريح لعين الطفل لتعلم الحروف العربية الـ 28 والفرنسية والألمانية والحيوانات والأغراض والتلوين بالمسح وتتبع الكتابة وتكوين الكلمات." />
+  <title>نور الصغار — تطبيق تعليمي هادئ للأطفال</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body data-paper="warm">
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="5.5" fill="#E8B857" stroke="#6B5335" stroke-width="1.6"/>
+            <path d="M12 2.5V4.5M12 19.5V21.5M2.5 12H4.5M19.5 12H21.5M5.3 5.3L6.8 6.8M17.2 17.2L18.7 18.7M18.7 5.3L17.2 6.8M6.8 17.2L5.3 18.7"
+                  stroke="#D99B38" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="app-title" class="brand-title">نور الصغار</h1>
+          <p id="app-subtitle" class="brand-sub">تعلم هادئ ومريح لعين الطفل</p>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <!-- Timer Pill (when active) -->
+        <div id="timer-pill" class="pill-box hidden">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/>
+          </svg>
+          <span id="timer-remaining">10:00</span>
+        </div>
+
+        <!-- Stars Earned -->
+        <div class="pill-box" title="النجوم">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#E6B34B" stroke="#A67B24" stroke-width="1.6">
+            <path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/>
+          </svg>
+          <span id="star-count">0</span>
+        </div>
+
+        <!-- Eye-Care Background Tints -->
+        <div class="pill-box paper-dots" role="group" aria-label="لون الخلفية المريح للعين">
+          <button type="button" class="paper-dot active" data-paper-btn="warm" style="background:#FAF6EE;" title="ورق دافئ"></button>
+          <button type="button" class="paper-dot" data-paper-btn="linen" style="background:#EFE8D8;" title="كتان ناعم"></button>
+          <button type="button" class="paper-dot" data-paper-btn="sage" style="background:#E6F0E4;" title="أخضر هادئ"></button>
+          <button type="button" class="paper-dot" data-paper-btn="dusk" style="background:#E6DAC6;" title="مساء هادئ"></button>
+        </div>
+
+        <!-- Language Switch -->
+        <div class="pill-box lang-switch">
+          <button type="button" class="lang-btn active" data-lang-btn="ar">عربي</button>
+          <button type="button" class="lang-btn" data-lang-btn="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang-btn="de">DE</button>
+          <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+        </div>
+
+        <!-- Mute Toggle + Quick Voice Switcher Right Beside It -->
+        <button type="button" id="btn-mute" class="icon-btn" aria-label="الصوت">
+          <svg id="mute-icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <svg id="mute-icon-off" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+
+        <button type="button" id="btn-voice-cycle" class="icon-btn voice-cycle-btn" aria-label="تبديل الصوت" title="تبديل الصوت">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+          <span id="voice-cycle-badge" class="voice-cycle-badge">١</span>
+        </button>
+
+        <!-- Protected Parent Corner (Hold 1.1s to open) -->
+        <button type="button" id="btn-parent-open" class="icon-btn parent-hold-btn" aria-label="زاوية الوالدين">
+          <span id="parent-hold-bg" class="hold-progress-bg"></span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span id="lbl-parent-btn">الوالدان</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Discreet Parent-Only Exit Mark (Visible Only in Full-Screen Child Focus Mode) -->
+    <button type="button" id="btn-focus-exit" class="focus-exit-mark hidden" aria-label="خروج الوالدين من وضع التركيز" title="اضغط مطوّلًا للخروج">
+      <span id="focus-exit-hold-bg" class="hold-progress-bg"></span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+
+    <!-- Gentle Toast for Voice Switch -->
+    <div id="voice-toast" class="voice-toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Modes & Categories -->
+    <nav class="nav-section" aria-label="أوضاع التعلم">
+      <div id="mode-tabs" class="mode-tabs">
+        <button type="button" class="mode-tab active" data-mode-btn="discover">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          </svg>
+          <span id="lbl-mode-discover">استكشف</span>
+        </button>
+        <button type="button" class="mode-tab" data-mode-btn="rub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18.37 2.63L14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3z"/>
+            <path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/>
+          </svg>
+          <span id="lbl-mode-rub">امسح ولوّن</span>
+        </button>
+        <button type="button" class="mode-tab" data-mode-btn="trace">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+          <span id="lbl-mode-trace">اكتب الحرف</span>
+        </button>
+        <button type="button" class="mode-tab" data-mode-btn="words">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="4" width="7" height="7" rx="1.5"/>
+            <rect x="8.5" y="13" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span id="lbl-mode-words">كوّن كلمة</span>
+        </button>
+      </div>
+
+      <div id="category-row" class="category-row">
+        <button type="button" class="cat-pill active" data-cat-btn="letters">
+          <span id="lbl-cat-letters">الحروف (٢٨)</span>
+        </button>
+        <button type="button" class="cat-pill" data-cat-btn="animals">
+          <span id="lbl-cat-animals">حيوانات</span>
+        </button>
+        <button type="button" class="cat-pill" data-cat-btn="objects">
+          <span id="lbl-cat-objects">أغراض</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Interactive Learning Card -->
+    <main class="stage-card">
+      <div class="stage-header">
+        <span id="stage-hint" class="hint-badge">اضغط على الصورة لسماع النطق</span>
+        <div class="stage-meta">
+          <div id="progress-wrap" class="progress-wrap hidden">
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <span id="progress-pct" class="progress-pct">0%</span>
+          </div>
+          <span id="item-counter" class="counter-pill">1 / 28</span>
+        </div>
+      </div>
+
+      <div class="stage-layout">
+        <div class="stage-row">
+          <button type="button" id="btn-prev" class="nav-arrow" aria-label="السابق">
+            <svg id="icon-prev" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+
+          <div id="stage-box" class="stage-box">
+            <div id="sparkle-layer" class="sparkle-layer"></div>
+
+            <!-- Mode 1: Discover -->
+            <div id="view-discover" class="stage-view">
+              <div id="discover-art" class="discover-art"></div>
+            </div>
+
+            <!-- Mode 2: Rub to Reveal -->
+            <div id="view-rub" class="stage-view hidden">
+              <div id="rub-color-layer" class="rub-color-layer"></div>
+              <canvas id="rub-canvas" class="touch-canvas"></canvas>
+              <div id="rub-hint-overlay" class="rub-hint-overlay">
+                <div class="rub-hint-chip">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#CE7353" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/>
+                    <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/>
+                    <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/>
+                    <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+                  </svg>
+                  <span id="lbl-rub-hint">مرّر إصبعك هنا</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode 3: Guided Letter Tracing -->
+            <div id="view-trace" class="stage-view hidden">
+              <svg class="trace-lines-svg" viewBox="0 0 360 360" preserveAspectRatio="none">
+                <line x1="24" y1="84" x2="336" y2="84" stroke="#E2D9C9" stroke-width="1.5" stroke-dasharray="6 6"/>
+                <line x1="24" y1="180" x2="336" y2="180" stroke="#DDD3C2" stroke-width="1.5" stroke-dasharray="4 6"/>
+                <line x1="24" y1="276" x2="336" y2="276" stroke="#D5C8B4" stroke-width="2"/>
+              </svg>
+              <canvas id="trace-guide-canvas"></canvas>
+              <canvas id="trace-draw-canvas" class="touch-canvas"></canvas>
+              <div id="trace-demo-dot" class="hidden"></div>
+            </div>
+
+            <!-- Mode 4: Montessori Word Builder -->
+            <div id="view-words" class="stage-view hidden">
+              <div class="word-builder-stage">
+                <div id="wb-art" class="wb-art-wrap" title="اضغط لسماع الكلمة"></div>
+                <div id="wb-slots" class="wb-slots"></div>
+                <div id="wb-tiles" class="wb-tiles"></div>
+              </div>
+            </div>
+
+            <!-- Celebration / Evaluation Banner -->
+            <div id="celebrate-badge" class="celebrate-badge hidden">
+              <span id="lbl-bravo">رائع!</span>
+              <span id="lbl-bravo-icon">✨</span>
+            </div>
+          </div>
+
+          <button type="button" id="btn-next" class="nav-arrow" aria-label="التالي">
+            <svg id="icon-next" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Speak & Activity Actions -->
+        <div class="stage-side-controls">
+          <div class="action-bar">
+            <button type="button" id="btn-speak" class="speak-btn">
+              <span id="speak-waves" class="speak-waves">
+                <span></span><span></span><span></span>
+              </span>
+              <span id="current-label">أ — أَرْنَب</span>
+              <span id="parent-voice-tag" class="parent-voice-tag hidden">بصوت الوالدين</span>
+            </button>
+
+            <button type="button" id="btn-trace-demo" class="secondary-btn hidden">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              <span id="lbl-trace-demo">أرِني كيف يُكتب</span>
+            </button>
+
+            <button type="button" id="btn-reset" class="secondary-btn hidden">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"/>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+              </svg>
+              <span id="lbl-reset">إعادة</span>
+            </button>
+          </div>
+
+          <!-- Crayon Palette (Trace Mode) -->
+          <div id="crayon-bar" class="crayon-bar hidden">
+            <span id="lbl-crayon" class="crayon-label">لون القلم:</span>
+            <button type="button" class="crayon-dot active" data-crayon="#CE7353" style="background:#CE7353;"></button>
+            <button type="button" class="crayon-dot" data-crayon="#5E8C69" style="background:#5E8C69;"></button>
+            <button type="button" class="crayon-dot" data-crayon="#4D83A3" style="background:#4D83A3;"></button>
+            <button type="button" class="crayon-dot" data-crayon="#D19A36" style="background:#D19A36;"></button>
+            <button type="button" class="crayon-dot" data-crayon="#8B6B94" style="background:#8B6B94;"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Item Strip -->
+      <div id="quick-strip" class="quick-strip"></div>
+    </main>
+  </div>
+
+  <!-- Parent Corner Modal -->
+  <div id="parent-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="lbl-parent-title" class="modal-title">زاوية الوالدين</h2>
+        <button type="button" id="btn-parent-close" class="secondary-btn">إغلاق</button>
+      </div>
+
+      <!-- Age Stage Filter -->
+      <section class="parent-section">
+        <h3 id="lbl-parent-age-title">المرحلة العمرية للطفل</h3>
+        <p id="lbl-parent-age-desc">يضبط الأوضاع الظاهرة تلقائيًا حسب عمر الطفل.</p>
+        <div class="chip-row">
+          <button type="button" class="option-chip" data-age-stage="toddler" id="lbl-age-toddler">1.5–3 سنوات</button>
+          <button type="button" class="option-chip" data-age-stage="pre" id="lbl-age-pre">3–5 سنوات</button>
+          <button type="button" class="option-chip active" data-age-stage="kindy" id="lbl-age-kindy">5–6 سنوات</button>
+        </div>
+      </section>
+
+      <!-- Calm Screen-Time Timer -->
+      <section class="parent-section">
+        <h3 id="lbl-timer-title">مؤقت وقت الشاشة الهادئ</h3>
+        <p id="lbl-timer-desc">عند انتهاء الوقت تظهر شاشة نوم هادئة بدل الإغلاق المفاجئ.</p>
+        <div class="chip-row">
+          <button type="button" class="option-chip active" data-timer-min="0" id="lbl-timer-off">بدون مؤقت</button>
+          <button type="button" class="option-chip" data-timer-min="5" data-timer-label="5">5 دقيقة</button>
+          <button type="button" class="option-chip" data-timer-min="10" data-timer-label="10">10 دقيقة</button>
+          <button type="button" class="option-chip" data-timer-min="15" data-timer-label="15">15 دقيقة</button>
+          <button type="button" class="option-chip" data-timer-min="20" data-timer-label="20">20 دقيقة</button>
+        </div>
+      </section>
+
+      <!-- Parent Voice Recording Studio & Voice Tone -->
+      <section class="parent-section">
+        <h3 id="lbl-voice-title">تسجيل صوت الأم أو الأب</h3>
+        <p id="lbl-voice-desc">سجّل نطق أي حرف أو حيوان بصوتك الطبيعي ليعمل تلقائيًا لطفلك.</p>
+        <div class="chip-row" style="align-items:center;">
+          <button type="button" class="option-chip active" data-voice-profile="child" id="lbl-voice-child">نور (طفولي مرح)</button>
+          <button type="button" class="option-chip" data-voice-profile="mother" id="lbl-voice-mother">سلمى (أم دافئة)</button>
+          <button type="button" class="option-chip" data-voice-profile="father" id="lbl-voice-father">حامد (أب هادئ)</button>
+          <button type="button" id="btn-voice-preview" class="secondary-btn" style="padding:7px 12px;font-size:0.78rem;">جرّب الصوت</button>
+        </div>
+        <div class="voice-recorder-row">
+          <select id="voice-engine-select" class="voice-select" aria-label="اختر الصوت"></select>
+        </div>
+        <div class="voice-recorder-row">
+          <select id="voice-item-select" class="voice-select" aria-label="اختر العنصر"></select>
+          <button type="button" id="btn-rec-toggle" class="rec-btn">تسجيل بصوتي</button>
+          <button type="button" id="btn-rec-play" class="secondary-btn">استماع</button>
+          <button type="button" id="btn-rec-delete" class="secondary-btn">حذف</button>
+        </div>
+        <p id="rec-status"></p>
+      </section>
+
+      <!-- Tablet / Phone Installation Section -->
+      <section id="install-section" class="parent-section">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <h3 id="lbl-install-title">تثبيت التطبيق على التابلت / الهاتف</h3>
+          <button type="button" id="btn-install-pwa" class="option-chip active">تثبيت الآن</button>
+        </div>
+        <p id="lbl-install-guide">يعمل بملء الشاشة بالطول وبالعرض وبدون إنترنت تمامًا.</p>
+      </section>
+
+      <!-- Progress Stats -->
+      <section class="parent-section">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <h3 id="lbl-stats-title">تقدم الطفل</h3>
+          <button type="button" id="btn-reset-progress" class="secondary-btn" style="padding:6px 12px;font-size:0.76rem;">تصفير التقدم</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div id="stat-stars-val" class="stat-val">0</div>
+            <div id="lbl-stat-stars" class="stat-lbl">النجوم</div>
+          </div>
+          <div class="stat-card">
+            <div id="stat-traced-val" class="stat-val">0</div>
+            <div id="lbl-stat-traced" class="stat-lbl">حروف مكتوبة</div>
+          </div>
+          <div class="stat-card">
+            <div id="stat-words-val" class="stat-val">0</div>
+            <div id="lbl-stat-words" class="stat-lbl">كلمات مكتملة</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Calm Wind-Down Screen-Time Overlay -->
+  <div id="winddown-overlay" class="winddown-overlay hidden">
+    <div class="winddown-card">
+      <svg width="96" height="96" viewBox="0 0 240 240">
+        <path d="M148 56 C100 56 66 94 68 138 C70 178 106 204 148 196 C164 192 176 184 184 174 C150 176 118 156 114 122 C110 92 126 68 148 56 Z"
+              fill="#F1D076" stroke="#6E5A2B" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M90 128 Q96 134 102 128" fill="none" stroke="#5A4922" stroke-width="4" stroke-linecap="round"/>
+        <path d="M98 148 Q108 156 118 148" fill="none" stroke="#5A4922" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M174 72 L179 84 L192 86 L182 94 L185 106 L174 100 L163 106 L166 94 L156 86 L169 84 Z"
+              fill="#E7B366" stroke="#6E5A2B" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+      <h2 id="lbl-winddown-title" style="margin:0;font-size:1.35rem;font-weight:800;">انتهى وقت اللعب الهادئ</h2>
+      <p id="lbl-winddown-msg" style="margin:0;font-size:0.95rem;color:#6E6050;">
+        أحسنت اليوم يا بطل! حان وقت راحة العينين واللعب بعيدًا عن الشاشة.
+      </p>
+      <button type="button" id="btn-winddown-unlock" class="icon-btn parent-hold-btn" style="height:44px;padding:0 18px;">
+        <span id="winddown-hold-bg" class="hold-progress-bg"></span>
+        <span id="lbl-winddown-unlock">فتح بواسطة الوالدين (اضغط مطوّلًا)</span>
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

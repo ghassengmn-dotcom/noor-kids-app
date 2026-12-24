@@ -1,0 +1,280 @@
+{
+  "lang": "fr",
+  "voices": [
+    {
+      "id": "child",
+      "name": "Éloïse",
+      "role": "Voix d’enfant",
+      "azure": {
+        "voice": "fr-FR-EloiseNeural",
+        "pitch": "0%",
+        "rate": "-8%"
+      },
+      "google": {
+        "languageCode": "fr-FR",
+        "name": "fr-FR-Wavenet-C",
+        "pitch": 4,
+        "rate": 0.88
+      }
+    },
+    {
+      "id": "mother",
+      "name": "Denise",
+      "role": "Maman / Maîtresse",
+      "azure": {
+        "voice": "fr-FR-DeniseNeural",
+        "pitch": "+1%",
+        "rate": "-8%"
+      },
+      "google": {
+        "languageCode": "fr-FR",
+        "name": "fr-FR-Wavenet-A",
+        "pitch": 0,
+        "rate": 0.85
+      }
+    },
+    {
+      "id": "father",
+      "name": "Henri",
+      "role": "Papa / Conteur",
+      "azure": {
+        "voice": "fr-FR-HenriNeural",
+        "pitch": "0%",
+        "rate": "-8%"
+      },
+      "google": {
+        "languageCode": "fr-FR",
+        "name": "fr-FR-Wavenet-B",
+        "pitch": -1,
+        "rate": 0.85
+      }
+    }
+  ],
+  "count": 56,
+  "clips": [
+    {
+      "id": "fr-l-1",
+      "text": "A... Abeille"
+    },
+    {
+      "id": "fr-l-2",
+      "text": "B... Bateau"
+    },
+    {
+      "id": "fr-l-3",
+      "text": "C... Chat"
+    },
+    {
+      "id": "fr-l-4",
+      "text": "D... Dauphin"
+    },
+    {
+      "id": "fr-l-5",
+      "text": "E... Éléphant"
+    },
+    {
+      "id": "fr-l-6",
+      "text": "F... Fleur"
+    },
+    {
+      "id": "fr-l-7",
+      "text": "G... Girafe"
+    },
+    {
+      "id": "fr-l-8",
+      "text": "H... Hérisson"
+    },
+    {
+      "id": "fr-l-9",
+      "text": "I... Igloo"
+    },
+    {
+      "id": "fr-l-10",
+      "text": "J... Jardin"
+    },
+    {
+      "id": "fr-l-11",
+      "text": "K... Kayak"
+    },
+    {
+      "id": "fr-l-12",
+      "text": "L... Lion"
+    },
+    {
+      "id": "fr-l-13",
+      "text": "M... Maison"
+    },
+    {
+      "id": "fr-l-14",
+      "text": "N... Nuage"
+    },
+    {
+      "id": "fr-l-15",
+      "text": "O... Ours"
+    },
+    {
+      "id": "fr-l-16",
+      "text": "P... Pomme"
+    },
+    {
+      "id": "fr-l-17",
+      "text": "Q... Quai"
+    },
+    {
+      "id": "fr-l-18",
+      "text": "R... Renard"
+    },
+    {
+      "id": "fr-l-19",
+      "text": "S... Soleil"
+    },
+    {
+      "id": "fr-l-20",
+      "text": "T... Tortue"
+    },
+    {
+      "id": "fr-l-21",
+      "text": "U... Univers"
+    },
+    {
+      "id": "fr-l-22",
+      "text": "V... Voiture"
+    },
+    {
+      "id": "fr-l-23",
+      "text": "W... Wombat"
+    },
+    {
+      "id": "fr-l-24",
+      "text": "X... Xylophone"
+    },
+    {
+      "id": "fr-l-25",
+      "text": "Y... Yacht"
+    },
+    {
+      "id": "fr-l-26",
+      "text": "Z... Zèbre"
+    },
+    {
+      "id": "fr-a-1",
+      "text": "Lion"
+    },
+    {
+      "id": "fr-a-2",
+      "text": "Chat... Miaou"
+    },
+    {
+      "id": "fr-a-3",
+      "text": "Éléphant"
+    },
+    {
+      "id": "fr-a-4",
+      "text": "Canard... Coin coin"
+    },
+    {
+      "id": "fr-a-5",
+      "text": "Poisson"
+    },
+    {
+      "id": "fr-a-6",
+      "text": "Lapin"
+    },
+    {
+      "id": "fr-a-7",
+      "text": "Mouton... Bêê"
+    },
+    {
+      "id": "fr-a-8",
+      "text": "Grenouille"
+    },
+    {
+      "id": "fr-a-9",
+      "text": "Vache... Meuh"
+    },
+    {
+      "id": "fr-a-10",
+      "text": "Chien... Ouaf ouaf"
+    },
+    {
+      "id": "fr-o-1",
+      "text": "Pomme"
+    },
+    {
+      "id": "fr-o-2",
+      "text": "Soleil"
+    },
+    {
+      "id": "fr-o-3",
+      "text": "Maison"
+    },
+    {
+      "id": "fr-o-4",
+      "text": "Lune"
+    },
+    {
+      "id": "fr-o-5",
+      "text": "Voiture"
+    },
+    {
+      "id": "fr-o-6",
+      "text": "Livre"
+    },
+    {
+      "id": "fr-o-7",
+      "text": "Ballon"
+    },
+    {
+      "id": "fr-o-8",
+      "text": "Arbre"
+    },
+    {
+      "id": "fr-o-9",
+      "text": "Fleur"
+    },
+    {
+      "id": "fr-o-10",
+      "text": "Parapluie"
+    },
+    {
+      "id": "fr-w-1",
+      "text": "Chat"
+    },
+    {
+      "id": "fr-w-2",
+      "text": "Lion"
+    },
+    {
+      "id": "fr-w-3",
+      "text": "Lune"
+    },
+    {
+      "id": "fr-w-4",
+      "text": "Ours"
+    },
+    {
+      "id": "fr-w-5",
+      "text": "Pomme"
+    },
+    {
+      "id": "fr-w-6",
+      "text": "Arbre"
+    },
+    {
+      "id": "fr-w-7",
+      "text": "Fleur"
+    },
+    {
+      "id": "grade-great",
+      "text": "Magnifique !"
+    },
+    {
+      "id": "grade-good",
+      "text": "Bien joué !"
+    },
+    {
+      "id": "grade-retry",
+      "text": "Essaie encore"
+    }
+  ]
+}
