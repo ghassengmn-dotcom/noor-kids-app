@@ -8,13 +8,13 @@
       "azure": {
         "voice": "fr-FR-EloiseNeural",
         "pitch": "0%",
-        "rate": "-8%"
+        "rate": "-6%"
       },
       "google": {
         "languageCode": "fr-FR",
         "name": "fr-FR-Wavenet-C",
-        "pitch": 4,
-        "rate": 0.88
+        "pitch": 5,
+        "rate": 0.9
       }
     },
     {
@@ -39,18 +39,18 @@
       "role": "Papa / Conteur",
       "azure": {
         "voice": "fr-FR-HenriNeural",
-        "pitch": "0%",
+        "pitch": "-4%",
         "rate": "-8%"
       },
       "google": {
         "languageCode": "fr-FR",
         "name": "fr-FR-Wavenet-B",
-        "pitch": -1,
-        "rate": 0.85
+        "pitch": -2,
+        "rate": 0.82
       }
     }
   ],
-  "count": 56,
+  "count": 88,
   "clips": [
     {
       "id": "fr-l-1",
@@ -235,6 +235,134 @@
     {
       "id": "fr-o-10",
       "text": "Parapluie"
+    },
+    {
+      "id": "fr-v-1",
+      "text": "Carotte"
+    },
+    {
+      "id": "fr-v-2",
+      "text": "Tomate"
+    },
+    {
+      "id": "fr-v-3",
+      "text": "Concombre"
+    },
+    {
+      "id": "fr-v-4",
+      "text": "Pomme de terre"
+    },
+    {
+      "id": "fr-v-5",
+      "text": "Brocoli"
+    },
+    {
+      "id": "fr-v-6",
+      "text": "Aubergine"
+    },
+    {
+      "id": "fr-v-7",
+      "text": "Poivron"
+    },
+    {
+      "id": "fr-v-8",
+      "text": "Maïs"
+    },
+    {
+      "id": "fr-f-1",
+      "text": "Pomme"
+    },
+    {
+      "id": "fr-f-2",
+      "text": "Banane"
+    },
+    {
+      "id": "fr-f-3",
+      "text": "Fraise"
+    },
+    {
+      "id": "fr-f-4",
+      "text": "Orange"
+    },
+    {
+      "id": "fr-f-5",
+      "text": "Pastèque"
+    },
+    {
+      "id": "fr-f-6",
+      "text": "Raisin"
+    },
+    {
+      "id": "fr-f-7",
+      "text": "Poire"
+    },
+    {
+      "id": "fr-f-8",
+      "text": "Cerise"
+    },
+    {
+      "id": "fr-t-1",
+      "text": "Voiture"
+    },
+    {
+      "id": "fr-t-2",
+      "text": "Avion"
+    },
+    {
+      "id": "fr-t-3",
+      "text": "Train"
+    },
+    {
+      "id": "fr-t-4",
+      "text": "Bateau"
+    },
+    {
+      "id": "fr-t-5",
+      "text": "Bus"
+    },
+    {
+      "id": "fr-t-6",
+      "text": "Vélo"
+    },
+    {
+      "id": "fr-t-7",
+      "text": "Hélicoptère"
+    },
+    {
+      "id": "fr-t-8",
+      "text": "Fusée"
+    },
+    {
+      "id": "fr-g-1",
+      "text": "La Terre"
+    },
+    {
+      "id": "fr-g-2",
+      "text": "La Lune"
+    },
+    {
+      "id": "fr-g-3",
+      "text": "Le Soleil"
+    },
+    {
+      "id": "fr-g-4",
+      "text": "Saturne"
+    },
+    {
+      "id": "fr-g-5",
+      "text": "Étoile"
+    },
+    {
+      "id": "fr-g-6",
+      "text": "Fusée"
+    },
+    {
+      "id": "fr-g-7",
+      "text": "Astronaute"
+    },
+    {
+      "id": "fr-g-8",
+      "text": "Galaxie"
     },
     {
       "id": "fr-w-1",

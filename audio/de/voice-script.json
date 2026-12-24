@@ -8,13 +8,13 @@
       "azure": {
         "voice": "de-DE-GiselaNeural",
         "pitch": "0%",
-        "rate": "-8%"
+        "rate": "-6%"
       },
       "google": {
         "languageCode": "de-DE",
         "name": "de-DE-Wavenet-F",
-        "pitch": 4,
-        "rate": 0.88
+        "pitch": 5,
+        "rate": 0.9
       }
     },
     {
@@ -39,18 +39,18 @@
       "role": "Vater / Erzähler",
       "azure": {
         "voice": "de-DE-ConradNeural",
-        "pitch": "0%",
+        "pitch": "-4%",
         "rate": "-8%"
       },
       "google": {
         "languageCode": "de-DE",
         "name": "de-DE-Wavenet-B",
-        "pitch": -1,
-        "rate": 0.85
+        "pitch": -2,
+        "rate": 0.82
       }
     }
   ],
-  "count": 59,
+  "count": 91,
   "clips": [
     {
       "id": "de-l-1",
@@ -247,6 +247,134 @@
     {
       "id": "de-o-10",
       "text": "Wolke"
+    },
+    {
+      "id": "de-v-1",
+      "text": "Karotte"
+    },
+    {
+      "id": "de-v-2",
+      "text": "Tomate"
+    },
+    {
+      "id": "de-v-3",
+      "text": "Gurke"
+    },
+    {
+      "id": "de-v-4",
+      "text": "Kartoffel"
+    },
+    {
+      "id": "de-v-5",
+      "text": "Brokkoli"
+    },
+    {
+      "id": "de-v-6",
+      "text": "Aubergine"
+    },
+    {
+      "id": "de-v-7",
+      "text": "Paprika"
+    },
+    {
+      "id": "de-v-8",
+      "text": "Mais"
+    },
+    {
+      "id": "de-f-1",
+      "text": "Apfel"
+    },
+    {
+      "id": "de-f-2",
+      "text": "Banane"
+    },
+    {
+      "id": "de-f-3",
+      "text": "Erdbeere"
+    },
+    {
+      "id": "de-f-4",
+      "text": "Orange"
+    },
+    {
+      "id": "de-f-5",
+      "text": "Wassermelone"
+    },
+    {
+      "id": "de-f-6",
+      "text": "Trauben"
+    },
+    {
+      "id": "de-f-7",
+      "text": "Birne"
+    },
+    {
+      "id": "de-f-8",
+      "text": "Kirsche"
+    },
+    {
+      "id": "de-t-1",
+      "text": "Auto"
+    },
+    {
+      "id": "de-t-2",
+      "text": "Flugzeug"
+    },
+    {
+      "id": "de-t-3",
+      "text": "Zug"
+    },
+    {
+      "id": "de-t-4",
+      "text": "Schiff"
+    },
+    {
+      "id": "de-t-5",
+      "text": "Bus"
+    },
+    {
+      "id": "de-t-6",
+      "text": "Fahrrad"
+    },
+    {
+      "id": "de-t-7",
+      "text": "Hubschrauber"
+    },
+    {
+      "id": "de-t-8",
+      "text": "Rakete"
+    },
+    {
+      "id": "de-g-1",
+      "text": "Erde"
+    },
+    {
+      "id": "de-g-2",
+      "text": "Mond"
+    },
+    {
+      "id": "de-g-3",
+      "text": "Sonne"
+    },
+    {
+      "id": "de-g-4",
+      "text": "Saturn"
+    },
+    {
+      "id": "de-g-5",
+      "text": "Stern"
+    },
+    {
+      "id": "de-g-6",
+      "text": "Rakete"
+    },
+    {
+      "id": "de-g-7",
+      "text": "Astronaut"
+    },
+    {
+      "id": "de-g-8",
+      "text": "Galaxie"
     },
     {
       "id": "de-w-1",

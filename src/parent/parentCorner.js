@@ -113,11 +113,13 @@ export class ParentCorner {
       this.renderModalState();
     });
 
-    // Voice tone profile presets (child-friendly vs calm teacher)
+    // Voice tone profile presets (child / mother / father)
     document.querySelectorAll('[data-voice-profile]').forEach((btn) => {
       btn.addEventListener('click', () => {
         this.state.voiceProfile = btn.getAttribute('data-voice-profile');
+        this.state.voiceURI = '';
         this.soundEngine.setVoiceProfile(this.state.voiceProfile);
+        this.soundEngine.setPreferredVoiceURI('');
         this.onConfigChanged();
         this.renderModalState();
       });
@@ -208,6 +210,10 @@ export class ParentCorner {
       { label: langData.ui.catLetters, list: langData.letters },
       { label: langData.ui.catAnimals, list: langData.animals },
       { label: langData.ui.catObjects, list: langData.objects },
+      { label: langData.ui.catVegetables, list: langData.vegetables },
+      { label: langData.ui.catFruits, list: langData.fruits },
+      { label: langData.ui.catTransport, list: langData.transport },
+      { label: langData.ui.catGalaxy, list: langData.galaxy },
       { label: langData.ui.modeWords, list: langData.words }
     ];
 

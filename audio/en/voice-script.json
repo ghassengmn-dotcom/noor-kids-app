@@ -8,13 +8,13 @@
       "azure": {
         "voice": "en-US-AnaNeural",
         "pitch": "0%",
-        "rate": "-8%"
+        "rate": "-6%"
       },
       "google": {
         "languageCode": "en-US",
         "name": "en-US-Wavenet-F",
-        "pitch": 4,
-        "rate": 0.88
+        "pitch": 5,
+        "rate": 0.9
       }
     },
     {
@@ -39,18 +39,18 @@
       "role": "Calm Storyteller",
       "azure": {
         "voice": "en-US-GuyNeural",
-        "pitch": "0%",
+        "pitch": "-4%",
         "rate": "-8%"
       },
       "google": {
         "languageCode": "en-US",
         "name": "en-US-Wavenet-D",
-        "pitch": -1,
-        "rate": 0.85
+        "pitch": -2,
+        "rate": 0.82
       }
     }
   ],
-  "count": 42,
+  "count": 74,
   "clips": [
     {
       "id": "en-l-1",
@@ -179,6 +179,134 @@
     {
       "id": "en-o-10",
       "text": "Cloud"
+    },
+    {
+      "id": "en-v-1",
+      "text": "Carrot"
+    },
+    {
+      "id": "en-v-2",
+      "text": "Tomato"
+    },
+    {
+      "id": "en-v-3",
+      "text": "Cucumber"
+    },
+    {
+      "id": "en-v-4",
+      "text": "Potato"
+    },
+    {
+      "id": "en-v-5",
+      "text": "Broccoli"
+    },
+    {
+      "id": "en-v-6",
+      "text": "Eggplant"
+    },
+    {
+      "id": "en-v-7",
+      "text": "Pepper"
+    },
+    {
+      "id": "en-v-8",
+      "text": "Corn"
+    },
+    {
+      "id": "en-f-1",
+      "text": "Apple"
+    },
+    {
+      "id": "en-f-2",
+      "text": "Banana"
+    },
+    {
+      "id": "en-f-3",
+      "text": "Strawberry"
+    },
+    {
+      "id": "en-f-4",
+      "text": "Orange"
+    },
+    {
+      "id": "en-f-5",
+      "text": "Watermelon"
+    },
+    {
+      "id": "en-f-6",
+      "text": "Grapes"
+    },
+    {
+      "id": "en-f-7",
+      "text": "Pear"
+    },
+    {
+      "id": "en-f-8",
+      "text": "Cherry"
+    },
+    {
+      "id": "en-t-1",
+      "text": "Car"
+    },
+    {
+      "id": "en-t-2",
+      "text": "Airplane"
+    },
+    {
+      "id": "en-t-3",
+      "text": "Train"
+    },
+    {
+      "id": "en-t-4",
+      "text": "Boat"
+    },
+    {
+      "id": "en-t-5",
+      "text": "Bus"
+    },
+    {
+      "id": "en-t-6",
+      "text": "Bicycle"
+    },
+    {
+      "id": "en-t-7",
+      "text": "Helicopter"
+    },
+    {
+      "id": "en-t-8",
+      "text": "Rocket"
+    },
+    {
+      "id": "en-g-1",
+      "text": "Earth"
+    },
+    {
+      "id": "en-g-2",
+      "text": "Moon"
+    },
+    {
+      "id": "en-g-3",
+      "text": "Sun"
+    },
+    {
+      "id": "en-g-4",
+      "text": "Saturn"
+    },
+    {
+      "id": "en-g-5",
+      "text": "Star"
+    },
+    {
+      "id": "en-g-6",
+      "text": "Rocket"
+    },
+    {
+      "id": "en-g-7",
+      "text": "Astronaut"
+    },
+    {
+      "id": "en-g-8",
+      "text": "Galaxy"
     },
     {
       "id": "en-w-1",

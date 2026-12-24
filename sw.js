@@ -1,4 +1,4 @@
-const CACHE_NAME = 'noor-kids-pwa-v4';
+const CACHE_NAME = 'noor-kids-pwa-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -7,8 +7,10 @@ const ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './src/styles/main.css',
+  './src/data/extraCategories.js',
   './src/data/curriculum.js',
   './src/data/voices.js',
+  './src/art/extraIllustrations.js',
   './src/art/illustrations.js',
   './src/audio/voiceRecorder.js',
   './src/audio/soundEngine.js',

@@ -334,7 +334,7 @@ html[dir="rtl"] .hold-progress-bg {
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .cat-pill {
@@ -342,9 +342,9 @@ html[dir="rtl"] .hold-progress-bg {
   background: var(--paper-card);
   color: var(--ink-muted);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 800;
-  padding: 7px 18px;
+  padding: 6px 14px;
   border-radius: 999px;
   cursor: pointer;
   transition: all 0.2s ease;

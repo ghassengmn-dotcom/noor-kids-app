@@ -13,8 +13,8 @@ export function evaluateTraceQuality(insideMoves, outsideMoves) {
   if (total === 0) return { quality: 'retry', accuracy: 0 };
   const outsideRatio = outsideMoves / total;
   const accuracy = Math.round((1 - outsideRatio) * 100);
-  if (outsideRatio <= 0.14) return { quality: 'great', accuracy };
-  if (outsideRatio <= 0.40) return { quality: 'good', accuracy };
+  if (outsideRatio <= 0.12) return { quality: 'great', accuracy };
+  if (outsideRatio <= 0.28) return { quality: 'good', accuracy };
   return { quality: 'retry', accuracy };
 }
 
@@ -425,7 +425,7 @@ export class TraceMode {
 
   checkCompletion() {
     const rawPct = (this.hitCount / Math.max(1, this.checkpoints.length)) * 100;
-    const targetPct = 80;
+    const targetPct = 84;
     this.onProgress(Math.min(100, (rawPct / targetPct) * 100));
 
     if (rawPct >= targetPct && !this.completed) {

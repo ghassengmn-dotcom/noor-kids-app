@@ -4,6 +4,8 @@
 // converts seamlessly into a coloring-book sketch for Rub-to-Reveal mode.
 // ============================================================================
 
+import { EXTRA_ART } from './extraIllustrations.js';
+
 export const ART = {
   rabbit: `
     <ellipse cx="94" cy="64" rx="17" ry="44" transform="rotate(-10 94 64)" fill="#F3E6D3" stroke="#5A4B3F" stroke-width="4.5"/>
@@ -564,7 +566,8 @@ export const ART = {
     <circle cx="139" cy="110" r="5.5" fill="#3B2918" class="keep-dot"/>
     <polygon points="112,126 128,126 120,134" fill="#6B3F28" stroke="none"/>
     <path d="M111 140 Q120 147 129 140" fill="none" stroke="#4F3620" stroke-width="3.2" stroke-linecap="round"/>
-  `
+  `,
+  ...EXTRA_ART
 };
 
 /**
@@ -575,6 +578,7 @@ export function buildColorSvg(item, isLetterCard) {
     const artInner = ART[item.art] || '';
     return `
       <svg viewBox="0 0 240 240" class="art-svg" style="width:100%;height:100%;display:block;">
+        <circle cx="120" cy="122" r="96" fill="#F2EAD9" opacity="0.55"/>
         <text x="120" y="130" text-anchor="middle" dominant-baseline="central"
               font-size="132" font-weight="800" fill="${item.color || '#CE7353'}"
               stroke="#4B3E34" stroke-width="4" paint-order="stroke"
@@ -587,6 +591,7 @@ export function buildColorSvg(item, isLetterCard) {
   }
   return `
     <svg viewBox="0 0 240 240" class="art-svg" style="width:100%;height:100%;display:block;">
+      <circle cx="120" cy="124" r="98" fill="#F2EAD9" opacity="0.52"/>
       ${ART[item.art] || ''}
     </svg>
   `;
@@ -626,6 +631,10 @@ export function buildSketchSvgDataUrl(item, isLetterCard, paperHex) {
           stroke-width: 4px !important;
           stroke-linecap: round !important;
           stroke-linejoin: round !important;
+        }
+        .sketch-art defs, .sketch-art defs * {
+          fill: none !important;
+          stroke: none !important;
         }
         .sketch-art [stroke="none"] {
           stroke: none !important;

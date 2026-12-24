@@ -7,8 +7,10 @@ import { fileURLToPath } from 'node:url';
 
 import { DATA, PAPER_HEX } from '../src/data/curriculum.js';
 import { VOICE_CATALOG } from '../src/data/voices.js';
+import { PRAISE_POOLS } from '../src/data/extraCategories.js';
 import { ART, buildColorSvg, buildSketchSvgDataUrl } from '../src/art/illustrations.js';
 import { evaluateTraceQuality } from '../src/modes/traceMode.js';
+import { pickBestVoice } from '../src/audio/soundEngine.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -23,7 +25,29 @@ test('Every supported language defines 3 curated child-friendly voices (child, m
       assert.ok(v.azure && v.azure.voice, `Missing Azure voice on ${lang}:${v.id}`);
       assert.ok(v.google && v.google.name, `Missing Google TTS voice on ${lang}:${v.id}`);
       assert.ok(Array.isArray(v.browserPatterns) && v.browserPatterns.length > 0);
+      assert.ok(Array.isArray(v.chime) && v.chime.length === 2, `Missing distinct chime on ${lang}:${v.id}`);
     }
+  }
+});
+
+test('pickBestVoice assigns 3 genuinely distinct OS voices when multiple voices exist', () => {
+  const mockArabicVoices = [
+    { name: 'Majed', lang: 'ar-SA', voiceURI: 'ar-majed', localService: true },
+    { name: 'Mariam', lang: 'ar-SA', voiceURI: 'ar-mariam', localService: true },
+    { name: 'Laila', lang: 'ar-EG', voiceURI: 'ar-laila', localService: true }
+  ];
+  const vChild = pickBestVoice(mockArabicVoices, 'ar', 'child');
+  const vMother = pickBestVoice(mockArabicVoices, 'ar', 'mother');
+  const vFather = pickBestVoice(mockArabicVoices, 'ar', 'father');
+  assert.equal(new Set([vChild.voiceURI, vMother.voiceURI, vFather.voiceURI]).size, 3);
+});
+
+test('Every language has varied non-repeating praise phrases for great, good, and retry', () => {
+  for (const lang of ['ar', 'fr', 'de', 'en']) {
+    assert.ok(PRAISE_POOLS[lang].great.length >= 6, `Expected >= 6 great phrases for ${lang}`);
+    assert.ok(PRAISE_POOLS[lang].good.length >= 4, `Expected >= 4 good phrases for ${lang}`);
+    assert.ok(PRAISE_POOLS[lang].retry.length >= 2, `Expected >= 2 retry phrases for ${lang}`);
+    assert.equal(new Set(PRAISE_POOLS[lang].great).size, PRAISE_POOLS[lang].great.length);
   }
 });
 
@@ -35,16 +59,17 @@ test('Complete alphabets exist for Arabic (28), French (26 A-Z), and German (29 
   assert.equal(new Set(DATA.de.letters.map((l) => l.glyph)).size, 29);
 });
 
-test('Trace quality evaluator classifies clean, imperfect, and messy attempts accurately', () => {
-  // Clean first-try tracing -> رائع (great)
+test('Trace quality evaluator classifies clean, imperfect, and messy attempts strictly', () => {
+  // Clean first-try tracing (<= 12% outside) -> great
   assert.equal(evaluateTraceQuality(40, 0).quality, 'great');
   assert.equal(evaluateTraceQuality(40, 5).quality, 'great');
 
-  // Some slip-outs outside the frame -> أحسنت (good)
-  assert.equal(evaluateTraceQuality(35, 12).quality, 'good');
-  assert.equal(evaluateTraceQuality(30, 18).quality, 'good');
+  // Minor slip-outs (13%–28% outside) -> good
+  assert.equal(evaluateTraceQuality(35, 10).quality, 'good');
+  assert.equal(evaluateTraceQuality(40, 14).quality, 'good');
 
-  // Very messy / lots of outside attempts -> أعد المحاولة (retry)
+  // Messy / too many outside strokes (> 28% outside) -> must retry
+  assert.equal(evaluateTraceQuality(30, 18).quality, 'retry');
   assert.equal(evaluateTraceQuality(20, 25).quality, 'retry');
   assert.equal(evaluateTraceQuality(0, 10).quality, 'retry');
 });
@@ -59,10 +84,11 @@ test('Arabic curriculum contains all 28 letters with stroke guides', () => {
   }
 });
 
-test('Every curriculum item across ar/de/en has unique ID and valid SVG artwork', () => {
+test('Every curriculum item across all 4 languages and 8 sections has unique ID and valid SVG artwork', () => {
   const seenIds = new Set();
+  const sections = ['letters', 'animals', 'objects', 'vegetables', 'fruits', 'transport', 'galaxy', 'words'];
   for (const [lang, cfg] of Object.entries(DATA)) {
-    for (const section of ['letters', 'animals', 'objects', 'words']) {
+    for (const section of sections) {
       const list = cfg[section];
       assert.ok(Array.isArray(list) && list.length > 0, `Empty section ${lang}.${section}`);
       for (const item of list) {
@@ -84,18 +110,20 @@ test('Word Builder entries have valid parts and distractors', () => {
   }
 });
 
-test('SVG color and uncolored sketch generators produce clean output for all items', () => {
+test('SVG color and uncolored sketch generators produce clean output for all items including new categories', () => {
   for (const letter of DATA.ar.letters) {
     const colorSvg = buildColorSvg(letter, true);
     assert.ok(colorSvg.includes('<svg') && colorSvg.includes(letter.glyph));
     const sketchUrl = buildSketchSvgDataUrl(letter, true, PAPER_HEX.warm);
     assert.ok(sketchUrl.startsWith('data:image/svg+xml;charset=utf-8,'));
   }
-  for (const animal of DATA.ar.animals) {
-    const colorSvg = buildColorSvg(animal, false);
-    assert.ok(colorSvg.includes('<svg'));
-    const sketchUrl = buildSketchSvgDataUrl(animal, false, PAPER_HEX.sage);
-    assert.ok(sketchUrl.startsWith('data:image/svg+xml;charset=utf-8,'));
+  for (const sec of ['animals', 'vegetables', 'fruits', 'transport', 'galaxy']) {
+    for (const item of DATA.ar[sec]) {
+      const colorSvg = buildColorSvg(item, false);
+      assert.ok(colorSvg.includes('<svg'));
+      const sketchUrl = buildSketchSvgDataUrl(item, false, PAPER_HEX.sage);
+      assert.ok(sketchUrl.startsWith('data:image/svg+xml;charset=utf-8,'));
+    }
   }
 });
 

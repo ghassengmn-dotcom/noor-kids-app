@@ -10,7 +10,7 @@ import { SoundEngine } from './audio/soundEngine.js';
 import { RubMode } from './modes/rubMode.js';
 import { TraceMode } from './modes/traceMode.js';
 import { WordBuilderMode } from './modes/wordBuilderMode.js';
-import { ParentCorner, bindHoldGesture } from './parent/parentCorner.js';
+import { ParentCorner } from './parent/parentCorner.js';
 
 const STORAGE_KEY = 'noor-kids-state-v1';
 
@@ -81,7 +81,7 @@ export async function bootApp() {
   const getActiveList = () => {
     if (state.mode === 'trace') return DATA[state.lang].letters;
     if (state.mode === 'words') return DATA[state.lang].words;
-    return DATA[state.lang][state.category];
+    return DATA[state.lang][state.category] || DATA[state.lang].letters;
   };
 
   const getCurrentItem = () => {
@@ -158,6 +158,18 @@ export async function bootApp() {
     }, delayMs);
   };
 
+  const lastPraiseIdx = { great: -1, good: -1, retry: -1 };
+  const pickNextPraise = (lang, tier) => {
+    const cfg = DATA[lang] || DATA.ar;
+    const pool = (cfg.praise && cfg.praise[tier]) || [
+      tier === 'retry' ? cfg.ui.gradeRetry : tier === 'good' ? cfg.ui.gradeGood : cfg.ui.gradeGreat
+    ];
+    if (pool.length <= 1) return pool[0];
+    const nextIdx = (lastPraiseIdx[tier] + 1) % pool.length;
+    lastPraiseIdx[tier] = nextIdx;
+    return pool[nextIdx];
+  };
+
   const showFeedbackBadge = (text, tier, icon) => {
     const badge = document.getElementById('celebrate-badge');
     document.getElementById('lbl-bravo').textContent = text;
@@ -170,14 +182,14 @@ export async function bootApp() {
   const awardCompletion = (kind, evaluation = { quality: 'great' }) => {
     if (completedCurrent) return;
     completedCurrent = true;
-    const ui = DATA[state.lang].ui;
     const quality = (evaluation && evaluation.quality) || 'great';
 
     if (kind === 'trace' && quality === 'retry') {
-      showFeedbackBadge(ui.gradeRetry, 'retry', '↺');
+      const retryText = pickNextPraise(state.lang, 'retry');
+      showFeedbackBadge(retryText, 'retry', '↺');
       soundEngine.playGentleNudge();
       setTimeout(() => {
-        soundEngine.speakPhraseKey('grade-retry', ui.gradeRetry, state.lang, () => setSpeakingUI(true), () => setSpeakingUI(false));
+        soundEngine.speakRaw(retryText, state.lang, () => setSpeakingUI(true), () => setSpeakingUI(false));
       }, 220);
       scheduleAutoRetry(2100);
       return;
@@ -188,14 +200,14 @@ export async function bootApp() {
     if (kind === 'words') state.stats.words += 1;
     saveState(state);
 
-    const praiseText = quality === 'good' ? ui.gradeGood : ui.gradeGreat;
-    const praiseKey = quality === 'good' ? 'grade-good' : 'grade-great';
-    const praiseIcon = quality === 'good' ? '⭐' : '✨';
+    const praiseTier = quality === 'good' ? 'good' : 'great';
+    const praiseText = pickNextPraise(state.lang, praiseTier);
+    const praiseIcon = praiseTier === 'good' ? '⭐' : '✨';
     document.getElementById('star-count').textContent = state.stats.stars;
-    showFeedbackBadge(praiseText, quality, praiseIcon);
+    showFeedbackBadge(praiseText, praiseTier, praiseIcon);
     spawnSparkles();
 
-    if (quality === 'great') {
+    if (praiseTier === 'great') {
       soundEngine.playCelebrationMelody();
     } else {
       soundEngine.playTapChime();
@@ -205,17 +217,10 @@ export async function bootApp() {
     setTimeout(async () => {
       if (item && item.id && voiceStore.has(item.id)) {
         soundEngine.speakItem(item, state.lang, () => setSpeakingUI(true), () => setSpeakingUI(false), false);
+      } else if (item) {
+        soundEngine.speakRaw(`${praiseText}... ${item.speak || item.word}`, state.lang, () => setSpeakingUI(true), () => setSpeakingUI(false));
       } else {
-        const playedPraise = await soundEngine.tryPlayPackClip(praiseKey, state.lang, () => setSpeakingUI(true), () => setSpeakingUI(false));
-        if (playedPraise && item && item.id) {
-          setTimeout(() => {
-            soundEngine.tryPlayPackClip(item.id, state.lang, () => setSpeakingUI(true), () => setSpeakingUI(false));
-          }, 950);
-        } else if (!playedPraise && item) {
-          soundEngine.speakRaw(`${praiseText}... ${item.speak || item.word}`, state.lang, () => setSpeakingUI(true), () => setSpeakingUI(false));
-        } else if (!playedPraise) {
-          soundEngine.speakRaw(praiseText, state.lang, () => setSpeakingUI(true), () => setSpeakingUI(false));
-        }
+        soundEngine.speakRaw(praiseText, state.lang, () => setSpeakingUI(true), () => setSpeakingUI(false));
       }
     }, 340);
 
@@ -386,6 +391,10 @@ export async function bootApp() {
     document.getElementById('lbl-cat-letters').textContent = ui.catLetters;
     document.getElementById('lbl-cat-animals').textContent = ui.catAnimals;
     document.getElementById('lbl-cat-objects').textContent = ui.catObjects;
+    document.getElementById('lbl-cat-vegetables').textContent = ui.catVegetables;
+    document.getElementById('lbl-cat-fruits').textContent = ui.catFruits;
+    document.getElementById('lbl-cat-transport').textContent = ui.catTransport;
+    document.getElementById('lbl-cat-galaxy').textContent = ui.catGalaxy;
     document.getElementById('lbl-rub-hint').textContent = ui.rubFinger;
     document.getElementById('lbl-bravo').textContent = ui.bravo;
     document.getElementById('lbl-reset').textContent = ui.reset;
@@ -471,12 +480,7 @@ export async function bootApp() {
   };
 
   if (focusExitBtn) {
-    bindHoldGesture(
-      focusExitBtn,
-      document.getElementById('focus-exit-hold-bg'),
-      950,
-      () => exitFocusMode()
-    );
+    focusExitBtn.addEventListener('click', () => exitFocusMode());
   }
 
   document.addEventListener('keydown', (e) => {
@@ -574,12 +578,19 @@ export async function bootApp() {
       const curIdx = order.indexOf(state.voiceProfile);
       const nextProfile = order[(curIdx + 1) % order.length];
       state.voiceProfile = nextProfile;
+      state.voiceURI = '';
       soundEngine.setVoiceProfile(nextProfile);
+      soundEngine.setPreferredVoiceURI('');
       saveState(state);
       renderAll();
       const entry = getVoiceEntry(state.lang, nextProfile);
       showVoiceToast(`${entry.name} — ${entry.role}`);
-      soundEngine.playTapChime();
+      if (Array.isArray(entry.chime) && entry.chime.length >= 2) {
+        soundEngine.playTone(entry.chime[0], 0.14, 0, 0.08);
+        soundEngine.playTone(entry.chime[1], 0.18, 0.07, 0.08);
+      } else {
+        soundEngine.playTapChime();
+      }
       const sample = state.lang === 'ar'
         ? `مَرْحَبًا، أَنَا ${entry.name}`
         : state.lang === 'fr'
@@ -601,7 +612,7 @@ export async function bootApp() {
       state.stats.stars += 1;
       saveState(state);
       document.getElementById('star-count').textContent = state.stats.stars;
-      showFeedbackBadge(DATA[state.lang].ui.gradeGreat, 'great', '✨');
+      showFeedbackBadge(pickNextPraise(state.lang, 'great'), 'great', '✨');
       spawnSparkles();
     }
     scheduleAutoNext(2300);

@@ -6,8 +6,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 
 const moduleOrder = [
+  'src/data/extraCategories.js',
   'src/data/curriculum.js',
   'src/data/voices.js',
+  'src/art/extraIllustrations.js',
   'src/art/illustrations.js',
   'src/audio/voiceRecorder.js',
   'src/audio/soundEngine.js',

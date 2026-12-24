@@ -3,6 +3,8 @@
 // Includes Letters, Animals (with gentle SFX), Objects, and Short Words.
 // ============================================================================
 
+import { EXTRA_CATEGORIES, EXTRA_CATEGORY_LABELS, PRAISE_POOLS } from './extraCategories.js';
+
 export const PAPER_HEX = {
   warm: '#FAF6EE',
   linen: '#F3EFE6',
@@ -497,3 +499,15 @@ export const DATA = {
     ]
   }
 };
+
+for (const lang of Object.keys(DATA)) {
+  if (EXTRA_CATEGORY_LABELS[lang]) {
+    Object.assign(DATA[lang].ui, EXTRA_CATEGORY_LABELS[lang]);
+  }
+  if (EXTRA_CATEGORIES[lang]) {
+    Object.assign(DATA[lang], EXTRA_CATEGORIES[lang]);
+  }
+  if (PRAISE_POOLS[lang]) {
+    DATA[lang].praise = PRAISE_POOLS[lang];
+  }
+}

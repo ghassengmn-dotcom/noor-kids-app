@@ -40,7 +40,7 @@ function collectClips(lang) {
   const cfg = DATA[lang];
   if (!cfg) throw new Error(`Unsupported language: ${lang}`);
   const clips = [];
-  for (const section of ['letters', 'animals', 'objects', 'words']) {
+  for (const section of ['letters', 'animals', 'objects', 'vegetables', 'fruits', 'transport', 'galaxy', 'words']) {
     for (const item of cfg[section]) {
       clips.push({ id: item.id, text: item.speak || item.word });
     }

@@ -10,34 +10,52 @@
 import { DATA } from '../data/curriculum.js';
 import { getVoiceEntry } from '../data/voices.js';
 
+function scoreVoiceForProfile(voice, targetLang, patterns) {
+  let score = 0;
+  const name = `${voice.name || ''} ${voice.voiceURI || ''}`;
+  if (voice.lang && voice.lang.toLowerCase() === targetLang) score += 16;
+  if (voice.localService) score += 3;
+  for (let i = 0; i < patterns.length; i++) {
+    if (patterns[i].test(name)) {
+      score += 60 - i * 5;
+      break;
+    }
+  }
+  return score;
+}
+
 export function pickBestVoice(voices, lang, profileId = 'child') {
   if (!Array.isArray(voices) || !voices.length) return null;
   const targetLang = ((DATA[lang] && DATA[lang].speechLang) || 'ar-SA').toLowerCase();
   const matching = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith(lang));
   if (!matching.length) return null;
+  if (matching.length === 1) return matching[0];
 
-  const entry = getVoiceEntry(lang, profileId);
-  const patterns = (entry && entry.browserPatterns) || [];
-  let best = matching[0];
-  let bestScore = -1;
+  // Assign distinct OS voices across ['child', 'mother', 'father'] so switching
+  // profiles always selects a genuinely different voice whenever the OS offers more than one.
+  const order = ['child', 'mother', 'father'];
+  const remaining = [...matching];
+  const assigned = {};
 
-  for (const voice of matching) {
-    let score = 0;
-    const name = `${voice.name || ''} ${voice.voiceURI || ''}`;
-    if (voice.lang.toLowerCase() === targetLang) score += 20;
-    if (voice.localService) score += 4;
-    for (let i = 0; i < patterns.length; i++) {
-      if (patterns[i].test(name)) {
-        score += 50 - i * 4;
-        break;
+  for (const pid of order) {
+    const entry = getVoiceEntry(lang, pid);
+    const patterns = (entry && entry.browserPatterns) || [];
+    const pool = remaining.length ? remaining : matching;
+    let best = pool[0];
+    let bestScore = -1;
+    for (const v of pool) {
+      const s = scoreVoiceForProfile(v, targetLang, patterns);
+      if (s > bestScore) {
+        bestScore = s;
+        best = v;
       }
     }
-    if (score > bestScore) {
-      bestScore = score;
-      best = voice;
-    }
+    assigned[pid] = best;
+    const idx = remaining.indexOf(best);
+    if (idx !== -1) remaining.splice(idx, 1);
   }
-  return best;
+
+  return assigned[profileId] || assigned.child || matching[0];
 }
 
 export class SoundEngine {
@@ -209,6 +227,22 @@ export class SoundEngine {
     if (typeof window === 'undefined' || !/^https?:/.test(window.location.protocol)) {
       return false;
     }
+    if (!this.langPackReady) this.langPackReady = new Map();
+    if (!this.langPackReady.has(lang)) {
+      try {
+        const res = await fetch(`./audio/${lang}/voice-script.json`);
+        if (res.ok) {
+          const manifest = await res.json();
+          this.langPackReady.set(lang, Boolean(manifest && manifest.hasMp3Pack));
+        } else {
+          this.langPackReady.set(lang, false);
+        }
+      } catch {
+        this.langPackReady.set(lang, false);
+      }
+    }
+    if (!this.langPackReady.get(lang)) return false;
+
     const candidates = [
       `./audio/${lang}/${this.voiceProfile}/${clipKey}.mp3`,
       `./audio/${lang}/${clipKey}.mp3`
